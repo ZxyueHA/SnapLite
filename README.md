@@ -1,5 +1,9 @@
 # SnapLite · 轻截
 
+[![Release](https://github.com/ZxyueHA/SnapLite/actions/workflows/release.yml/badge.svg)](https://github.com/ZxyueHA/SnapLite/actions/workflows/release.yml)
+
+![选区截图](docs/selection.jpg)
+
 > 下载：<https://github.com/ZxyueHA/SnapLite/releases/latest>（解压后拖进「应用程序」）
 
 一个 macOS 菜单栏截屏小工具，纯 Swift + AppKit + 系统 ScreenCaptureKit 实现，**无任何第三方依赖，App 体积 384 KB**。
@@ -62,6 +66,18 @@ macOS 的屏幕录制权限是按 App 归属的，第一次运行需要授权：
 - 双架构通用二进制 strip 后仅 372 KB；整个 .app 384 KB（其中约 36 KB 是签名与证书）
 - 截屏走 `SCScreenshotManager`（`ScreenCaptureKit.framework`），不启动子进程、不落临时文件
 
+## 自动发布
+
+打 tag 即可自动构建并发布：
+
+```bash
+git tag v1.2.0 && git push origin v1.2.0
+```
+
+GitHub Actions 在 `macos-15` 上跑 `./build.sh` 交叉编译通用二进制，把
+`SnapLite-mac.zip` 上传为 artifact，并创建同名 Release；也可以用 Actions 页面的
+「Run workflow」手动构建（只出 artifact，不发 Release）。
+
 ## 目录结构
 
 ```
@@ -69,6 +85,7 @@ snap-lite/
 ├── build.sh                  # 一键构建通用二进制 + 打包 .app（使用固定证书签名）
 ├── make-signing-cert.sh      # 一次性生成并信任本机自签名证书
 ├── Resources/Info.plist      # LSUIElement 菜单栏应用，最低 macOS 14
+├── docs/selection.jpg        # README 截图
 └── Sources/
     ├── main.swift            # 入口
     ├── AppDelegate.swift     # 菜单栏、菜单、保存/剪贴板、权限、自检
