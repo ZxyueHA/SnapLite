@@ -1,5 +1,7 @@
 # SnapLite · 轻截
 
+> 下载：<https://github.com/ZxyueHA/SnapLite/releases/latest>（解压后拖进「应用程序」）
+
 一个 macOS 菜单栏截屏小工具，纯 Swift + AppKit + 系统 ScreenCaptureKit 实现，**无任何第三方依赖，App 体积 384 KB**。
 
 ## 功能
