@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build universal app
+        run: ./build.sh
+
+      - name: Package
+        run: ditto -c -k --keepParent build/SnapLite.app SnapLite-mac.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnapLite-mac
+          path: SnapLite-mac.zip
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SnapLite-mac.zip
+          generate_release_notes: true
+          body: |
+            轻量 macOS 菜单栏截图工具（Swift + ScreenCaptureKit，App 约 384 KB）。
+
+            下载 `SnapLite-mac.zip`，解压后把 `SnapLite.app` 拖进「应用程序」。
+
+            首次使用需在 **系统设置 › 隐私与安全性 › 屏幕与系统音频录制** 中授权一次；
+            由于是自签名构建，每次替换 App 后请在该列表里把开关关掉再打开一次。
